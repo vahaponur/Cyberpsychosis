@@ -228,11 +228,20 @@ int main (int argc, char** argv)
         ed->setSize (CyberpsychosisEditor::baseW, CyberpsychosisEditor::baseH);
         if (auto* ce = dynamic_cast<CyberpsychosisEditor*> (ed.get())) juce::ignoreUnused (ce);
         juce::MessageManager::getInstance()->runDispatchLoopUntil (300);
-        auto img = ed->createComponentSnapshot (ed->getLocalBounds(), false, 2.f);
-        juce::File png = outDir.getChildFile (th == 0 ? "ui_neon.png" : "ui_hell.png");
-        png.deleteFile();
-        juce::PNGImageFormat fmt; juce::FileOutputStream os (png); fmt.writeImageToStream (img, os);
-        std::printf ("wrote %s\n", png.getFullPathName().toRawUTF8());
+        auto save = [&] (const char* fileName, juce::Rectangle<int> area)
+        {
+            auto img = ed->createComponentSnapshot (area, false, 2.f);
+            juce::File png = outDir.getChildFile (fileName);
+            png.deleteFile();
+            juce::PNGImageFormat fmt; juce::FileOutputStream os (png); fmt.writeImageToStream (img, os);
+            std::printf ("wrote %s\n", png.getFullPathName().toRawUTF8());
+        };
+        save (th == 0 ? "ui_neon.png" : "ui_hell.png", ed->getLocalBounds());
+        if (th == 0) // close-ups for the README
+        {
+            save ("ui_filter.png", { 722, 70, 454, 423 });
+            save ("ui_sequencer.png", { 4, 652, 1172, 352 });
+        }
     }
     std::printf ("%d presets, %d failures\n", numPresets, failures);
     return failures == 0 ? 0 : 1;

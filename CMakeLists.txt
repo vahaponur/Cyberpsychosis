@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.22)
 # Builds are native by default. Release builds pass -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64".
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Oldest macOS version the plugin runs on")
 
-project(Cyberpsychosis VERSION 1.3.0 LANGUAGES C CXX)
+project(Cyberpsychosis VERSION 1.3.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -27,8 +27,8 @@ endif()
 add_subdirectory(libs/JUCE)
 
 juce_add_plugin(Cyberpsychosis
-    COMPANY_NAME "Vahap Labs"
-    BUNDLE_ID com.vahaplabs.cyberpsychosis
+    COMPANY_NAME "Asynced Labs"
+    BUNDLE_ID com.asyncedlabs.cyberpsychosis
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE

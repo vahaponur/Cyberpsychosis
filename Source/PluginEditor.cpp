@@ -384,7 +384,7 @@ void CyberpsychosisEditor::paintBackground (juce::Graphics& g)
     g.setColour (t.accent.withAlpha (0.7f));  g.drawText (logo, area.translated (2, 1), juce::Justification::centredLeft);
     g.setColour (t.accent2);                   g.drawText (logo, area, juce::Justification::centredLeft);
     g.setFont (Theme::mono (9.5f, true)); g.setColour (t.dim);
-    g.drawText ("// DOOM . CYBERPUNK . INDUSTRIAL SYNTHESIZER  v1.3", 16, 46, 400, 14, juce::Justification::centredLeft);
+    g.drawText ("// DOOM . CYBERPUNK . INDUSTRIAL SYNTHESIZER  v" + juce::String (ProjectInfo::versionString), 16, 46, 400, 14, juce::Justification::centredLeft);
     // hazard stripe bar under the header
     Theme::hazardStripes (g, juce::Rectangle<float> (10.f, 63.f, (float) baseW - 20.f, 5.f), t.accent2, 0.55f, 18.f);
     g.setColour (t.accent2.withAlpha (0.6f)); g.drawLine (10.f, 68.f, (float) baseW - 10.f, 68.f, 1.f);

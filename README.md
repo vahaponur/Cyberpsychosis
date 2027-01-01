@@ -1,10 +1,10 @@
-# CYBERPSYCHOSIS
+# Cyberpsychosis
 
 **A loud, neon-lit software synthesizer for industrial metal, cyberpunk and horror sounds.**
 
-[![Build](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
+[![Build](https://github.com/vahaponur/Cyberpsychosis/actions/workflows/build.yml/badge.svg)](https://github.com/vahaponur/Cyberpsychosis/actions/workflows/build.yml)
 
-Cyberpsychosis is a polyphonic synth plugin, available as **VST3**, **Audio Unit** (macOS) and a **standalone app**. It pairs a dual-oscillator voice and a screaming filter with a six-stage effects chain, and it can write riffs for you: hold one note and the step sequencer plays a whole pattern in that key.
+Cyberpsychosis pairs two oscillators and a screaming filter with a six-stage effects chain. It can write riffs for you too: hold one note and the step sequencer plays a whole pattern in that key. It comes as a **VST3** plugin, an **Audio Unit** on macOS and a **standalone app**, for macOS, Windows and Linux. Free for everyone and open source.
 
 ![Cyberpsychosis in NEON mode, with the step sequencer following a held E3](docs/ui_neon.png)
 
@@ -13,20 +13,32 @@ Cyberpsychosis is a polyphonic synth plugin, available as **VST3**, **Audio Unit
 - **See what you are doing.** Drag the filter curve and the envelope shapes directly. When an LFO moves a parameter, its knob and the filter curve move with it.
 - **One note, one riff.** The 16-step sequencer takes its key from the note you hold, so a few long notes in your DAW become a full bassline.
 - **22 built-in MIDI clips.** Riffs, melodies, pads, basslines, chords and percussion. Play them in sync, or drag them onto a DAW track as `.mid` files.
-- **20 factory presets**, each matched with a clip that suits it.
+- **20 factory presets.** Each one is matched with a clip that suits it.
 - **PSYCHOSIS.** One knob that pushes wavefolding, FM, resonance, distortion, bitcrushing and pitch drift all at once.
 - **Two themes.** NEON (cyan, yellow, magenta) and HELL (red, amber, green).
 
-<details>
-<summary><b>Show HELL mode</b></summary>
+## Screenshots
 
-![Cyberpsychosis in HELL mode](docs/ui_hell.png)
-
-</details>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/ui_hell.png" alt="The whole Cyberpsychosis window in the red, amber and green HELL theme"></td>
+    <td width="50%"><img src="docs/ui_filter.png" alt="Close-up of the filter curve above the LFO 2, chaos and voice panels"></td>
+  </tr>
+  <tr>
+    <td>The HELL theme.</td>
+    <td>The filter with LFO 2 moving its cutoff. Magenta shows where the cutoff is right now.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/ui_sequencer.png" alt="Close-up of the step sequencer, arpeggiator, MIDI clips and scope panels"></td>
+  </tr>
+  <tr>
+    <td colspan="2">The step sequencer playing in the key of E, with the arpeggiator, a MIDI clip and the scope below it.</td>
+  </tr>
+</table>
 
 ## Download
 
-Get the latest version from the [Releases page](../../releases).
+**[Download the latest version](https://github.com/vahaponur/Cyberpsychosis/releases/latest)**
 
 | System | File | Status |
 | --- | --- | --- |
@@ -34,11 +46,43 @@ Get the latest version from the [Releases page](../../releases).
 | Windows, 64-bit | `Cyberpsychosis-<version>-Windows-x64.zip` | Experimental, not yet tested in a DAW |
 | Linux, 64-bit | `Cyberpsychosis-<version>-Linux-x64.tar.gz` | Experimental, not yet tested in a DAW |
 
-Unpack the file and follow the `INSTALL.txt` inside. The downloads are not signed with a paid Apple or Microsoft certificate, so your system will warn you the first time. You can check where a file came from yourself, as described next.
+## Install
+
+Unpack the file you downloaded, then follow the steps for your system. If you are updating, replace the old files.
+
+**macOS**
+
+1. Copy `Cyberpsychosis.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `Cyberpsychosis.component` to `~/Library/Audio/Plug-Ins/Components/`. In Finder, press Cmd + Shift + G to open a folder by its path.
+2. Put `Cyberpsychosis.app`, the standalone version, in Applications if you want it.
+3. macOS blocks the files after a download, because they are not signed with a paid Apple certificate. Open Terminal and run the line for each file you copied:
+
+```bash
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Cyberpsychosis.vst3
+```
+
+```bash
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Cyberpsychosis.component
+```
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Cyberpsychosis.app
+```
+
+**Windows**
+
+1. Copy the `Cyberpsychosis.vst3` folder to `C:\Program Files\Common Files\VST3\`.
+2. `Cyberpsychosis.exe` is the standalone version and runs from any folder. It is not signed with a paid Microsoft certificate, so Windows may show a SmartScreen warning.
+
+**Linux**
+
+1. Copy the `Cyberpsychosis.vst3` folder to `~/.vst3/`.
+2. The `Cyberpsychosis` file is the standalone version and runs from any folder.
+
+Then rescan plugins in your DAW and load Cyberpsychosis on an instrument track. The same steps are in the `INSTALL.txt` inside each download. If you want to check a file before you install it, see the next section.
 
 ## Where the downloads come from
 
-Every download is compiled from the code in this repository by [GitHub Actions](../../actions/workflows/build.yml), not on someone's private computer.
+Every download is compiled from the code in this repository by [GitHub Actions](https://github.com/vahaponur/Cyberpsychosis/actions/workflows/build.yml), not on someone's private computer.
 
 - **The recipe is public.** [`build.yml`](.github/workflows/build.yml) lists every step, and [`package.sh`](scripts/package.sh) creates the archives.
 - **The logs are public.** Open any run to see the exact commit, the full compiler output and the test results.
@@ -51,30 +95,7 @@ To confirm that a file was built here and has not been changed since, use the [G
 gh attestation verify <downloaded-file> --repo vahaponur/Cyberpsychosis
 ```
 
-Each release also lists SHA-256 checksums in `SHA256SUMS.txt`. For the newest development version, open a run on the [Actions page](../../actions/workflows/build.yml) and look under **Artifacts**. You need to be signed in to GitHub for that, and those files expire.
-
-## Build from source
-
-You need Git, CMake 3.22 or newer and a C++20 compiler: Xcode or its Command Line Tools on macOS, Visual Studio 2022 on Windows, or GCC on Linux. On Linux, also install the packages listed in [`build.yml`](.github/workflows/build.yml).
-
-**1. Get the source,** then put [JUCE](https://github.com/juce-framework/JUCE) 8.0.15 in `libs/JUCE`:
-
-```bash
-git clone https://github.com/vahaponur/Cyberpsychosis.git
-cd Cyberpsychosis
-git clone --depth 1 --branch 8.0.15 https://github.com/juce-framework/JUCE.git libs/JUCE
-```
-
-**2. Build:**
-
-```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release --parallel 4
-```
-
-On macOS and Linux this also installs the plugins for your user account. Add `-DCYBERPSYCHOSIS_INSTALL=OFF` to the first command if you do not want that. On Windows, copy the VST3 yourself. Everything you built is in `build/Cyberpsychosis_artefacts/Release`.
-
-**3. Rescan plugins in your DAW** and load Cyberpsychosis on an instrument track.
+Each release also lists SHA-256 checksums in `SHA256SUMS.txt`. For the newest development version, open a run on the [Actions page](https://github.com/vahaponur/Cyberpsychosis/actions/workflows/build.yml) and look under **Artifacts**. You need to be signed in to GitHub for that, and those files expire.
 
 ## Quick start
 
@@ -119,7 +140,7 @@ The sequencer locks to the DAW grid while the transport runs. Your pattern is sa
 
 **PLAY** loops the selected clip in time with your DAW, or at its own pace when the transport is stopped. **TRANS** transposes it by up to two octaves either way. Drag the piano roll out of the plugin to get a standard MIDI file.
 
-## Sound engine
+### Sound engine
 
 | Section | What is inside |
 | --- | --- |
@@ -135,8 +156,7 @@ The sequencer locks to the DAW grid while the transport runs. Your pattern is sa
 | Arpeggiator | Up, down, up/down, random, as played and chord, over 1 to 4 octaves, with a 16-step gate pattern |
 | MIDI control | Pitch bend of 2 semitones either way. The mod wheel opens the cutoff by up to 2 octaves |
 
-<details>
-<summary><b>Factory presets</b></summary>
+### Factory presets
 
 | DOOM | CYBER |
 | --- | --- |
@@ -152,7 +172,37 @@ The sequencer locks to the DAW grid while the transport runs. Your pattern is sa
 | | VOODOO BOYS WOBBLE |
 | | ARASAKA CHOIR |
 
-</details>
+## Good to know
+
+- **It is loud.** Many presets are heavily distorted, so turn your speakers down before you try them.
+- **The held note is silent while the sequencer is on.** It only sets the key. Turn **SEQ ON** off to play normally.
+- **The sequencer and the arpeggiator take turns.** Turning one on turns the other off.
+- **There is no preset saving inside the plugin.** Your sound is saved with your DAW project. To reuse it elsewhere, save it with your DAW's own preset feature.
+- **The pitch bend range is fixed** at 2 semitones either way.
+- **What has been tested.** Every build runs an automatic test on macOS, Windows and Linux that plays all presets and their clips and checks the sequencer. On macOS, Apple's Audio Unit validation runs too. The Windows and Linux versions have not been tried by hand in a DAW, and the macOS version has not been tried on an Intel Mac.
+
+## Build from source
+
+You need Git, CMake 3.22 or newer and a C++20 compiler: Xcode or its Command Line Tools on macOS, Visual Studio 2022 on Windows, or GCC on Linux. On Linux, also install the packages listed in [`build.yml`](.github/workflows/build.yml).
+
+**1. Get the source,** then put [JUCE](https://github.com/juce-framework/JUCE) 8.0.15 in `libs/JUCE`:
+
+```bash
+git clone https://github.com/vahaponur/Cyberpsychosis.git
+cd Cyberpsychosis
+git clone --depth 1 --branch 8.0.15 https://github.com/juce-framework/JUCE.git libs/JUCE
+```
+
+**2. Build:**
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel 4
+```
+
+On macOS and Linux this also installs the plugins for your user account. Add `-DCYBERPSYCHOSIS_INSTALL=OFF` to the first command if you do not want that. On Windows, copy the VST3 yourself. Everything you built is in `build/Cyberpsychosis_artefacts/Release`.
+
+**3. Rescan plugins in your DAW** and load Cyberpsychosis on an instrument track.
 
 ## Development
 
@@ -192,9 +242,15 @@ E1 0 0.5 120; E1+B1 0.5 0.25
 
 Bug reports, presets, clips and sequencer patterns are all welcome. For a bug, please include your operating system, your DAW and the steps that trigger it. Please run the offline test before you send a code change.
 
+## More free plugins
+
+- [Menekşe](https://github.com/vahaponur/Menekse): an acid bassline synthesizer in the style of the TB-303
+- [Terazi](https://github.com/vahaponur/Terazi): a 24-band equalizer
+- [Ejder](https://github.com/vahaponur/Ejder): multiband saturation and distortion
+
 ## License
 
-Copyright (C) 2026-2027 vahaponur
+Copyright (C) 2026-2027 Asynced Labs
 
 Cyberpsychosis is free software under the [GNU Affero General Public License, version 3](LICENSE). You may use, study, share and change it. If you share a modified version, or let people use one over a network, you must offer them its source code under the same license. It comes with no warranty.
 
