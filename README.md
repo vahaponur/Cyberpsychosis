@@ -43,8 +43,8 @@ Cyberpsychosis pairs two oscillators and a screaming filter with a six-stage eff
 | System | File | Status |
 | --- | --- | --- |
 | macOS 11 or newer, Apple Silicon and Intel | `Cyberpsychosis-<version>-macOS-universal.zip` | Developed and tested on Apple Silicon. Not tested on an Intel Mac |
-| Windows, 64-bit | `Cyberpsychosis-<version>-Windows-x64.zip` | Experimental, not yet tested in a DAW |
-| Linux, 64-bit | `Cyberpsychosis-<version>-Linux-x64.tar.gz` | Experimental, not yet tested in a DAW |
+| Windows, 64-bit | `Cyberpsychosis-<version>-Windows-x64.zip` | Passes the automatic tests. Not yet tried by hand in a DAW |
+| Linux, 64-bit | `Cyberpsychosis-<version>-Linux-x64.tar.gz` | Passes the automatic tests. Not yet tried by hand in a DAW |
 
 ## Install
 
