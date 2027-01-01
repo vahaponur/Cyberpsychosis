@@ -1,0 +1,12 @@
+# Build output
+/build*/
+/dist/
+/test-output/
+
+# JUCE is downloaded separately (see README.md)
+/libs/
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/

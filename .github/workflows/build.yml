@@ -1,0 +1,206 @@
+# Builds every download from the public source code, in the open.
+#
+#   - Every push, pull request and manual run compiles, tests and packages the plugin.
+#   - The results are attached to the run page under "Artifacts".
+#   - A tag such as v1.3.0 also prepares a DRAFT release. A maintainer has to publish it by hand.
+#
+# For trust: only GitHub's own actions are used, each pinned to an exact commit. JUCE is pinned too.
+# Nothing is cached between runs, and no build step has write access to the repository.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  JUCE_COMMIT: 91ad83ae34a81e0833b1a2b0866f54846370ae53 # JUCE 8.0.15
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS-universal
+            runner: macos-15
+            cmake_args: -DCMAKE_OSX_ARCHITECTURES=arm64;x86_64
+          - label: Windows-x64
+            runner: windows-2022
+            cmake_args: -A x64
+          - label: Linux-x64
+            runner: ubuntu-24.04
+            cmake_args: ""
+
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get JUCE
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: juce-framework/JUCE
+          ref: ${{ env.JUCE_COMMIT }}
+          path: libs/JUCE
+          persist-credentials: false
+
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libasound2-dev libjack-jackd2-dev ladspa-sdk \
+            libfreetype-dev libfontconfig1-dev fonts-dejavu-core \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev \
+            libglu1-mesa-dev mesa-common-dev xvfb xauth
+
+      - name: Configure
+        env:
+          CMAKE_ARGS: ${{ matrix.cmake_args }}
+        run: |
+          read -ra args <<< "$CMAKE_ARGS"
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCYBERPSYCHOSIS_INSTALL=OFF ${args[@]+"${args[@]}"}
+
+      - name: Compile
+        run: cmake --build build --config Release --parallel 4
+
+      - name: Test
+        run: |
+          test_app=./build/CyberTest_artefacts/Release/CyberTest
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run -a "$test_app" ./test-output
+          else
+            "$test_app" ./test-output
+          fi
+
+      - name: Package
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          ./scripts/package.sh "$LABEL" build dist
+          {
+            echo "### $LABEL"
+            echo '```'
+            cat dist/*/BUILD-INFO.txt dist/*.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate the packaged Audio Unit
+        if: runner.os == 'macOS'
+        run: |
+          ditto -x -k dist/*.zip "$RUNNER_TEMP/unpacked"
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          ditto "$RUNNER_TEMP"/unpacked/*/Cyberpsychosis.component ~/Library/Audio/Plug-Ins/Components/Cyberpsychosis.component
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumu Cypx Vhpl
+
+      - name: Upload the download
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Cyberpsychosis-${{ matrix.label }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/*.sha256
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Upload interface screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Screenshots-${{ matrix.label }}
+          path: test-output/*.png
+          if-no-files-found: ignore
+
+  # Signs a public statement that ties each download to this repository, commit and workflow run.
+  # Anyone can check it with: gh attestation verify <file> --repo <owner>/<repository>
+  provenance:
+    name: Provenance
+    needs: build
+    if: github.event_name != 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Get the finished downloads
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Cyberpsychosis-*
+          path: dist
+          merge-multiple: true
+
+      - name: Attest
+        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/*.tar.gz
+
+  # Only for version tags. Creates a draft that stays invisible until a maintainer publishes it.
+  draft-release:
+    name: Draft release
+    needs: [build, provenance]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the project is ready to release
+        run: |
+          version="$(sed -n 's/^project(Cyberpsychosis VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in CMakeLists.txt"; exit 1
+          fi
+          if [ ! -f LICENSE ]; then
+            echo "::error::Add a LICENSE file before releasing"; exit 1
+          fi
+
+      - name: Get the finished downloads
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Cyberpsychosis-*
+          path: dist
+          merge-multiple: true
+
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check ./*.sha256
+          cat ./*.sha256 > SHA256SUMS.txt
+          {
+            echo "Built from commit $GITHUB_SHA by [this workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+            echo
+            echo "Check a download with \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`."
+          } > ../notes.md
+          gh release create "$GITHUB_REF_NAME" ./*.zip ./*.tar.gz SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "Cyberpsychosis $GITHUB_REF_NAME" --notes-file ../notes.md
