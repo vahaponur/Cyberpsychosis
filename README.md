@@ -42,43 +42,58 @@ Cyberpsychosis pairs two oscillators and a screaming filter with a six-stage eff
 
 | System | File | Status |
 | --- | --- | --- |
-| macOS 11 or newer, Apple Silicon and Intel | `Cyberpsychosis-<version>-macOS-universal.zip` | Developed and tested on Apple Silicon. Not tested on an Intel Mac |
-| Windows, 64-bit | `Cyberpsychosis-<version>-Windows-x64.zip` | Passes the automatic tests. Not yet tried by hand in a DAW |
+| macOS 11 or newer, Apple Silicon and Intel | `Cyberpsychosis-<version>-macOS-installer.pkg` | Developed and tested on Apple Silicon. Not tested on an Intel Mac |
+| Windows, 64-bit | `Cyberpsychosis-<version>-Windows-installer.exe` | Passes the automatic tests. Not yet tried by hand in a DAW |
 | Linux, 64-bit | `Cyberpsychosis-<version>-Linux-x64.tar.gz` | Passes the automatic tests. Not yet tried by hand in a DAW |
+
+The installers put the plugin and the standalone app in the right place. The `.zip` files on the same page are for installing by hand.
 
 ## Install
 
-Unpack the file you downloaded, then follow the steps for your system. If you are updating, replace the old files.
-
 **macOS**
 
-1. Copy `Cyberpsychosis.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `Cyberpsychosis.component` to `~/Library/Audio/Plug-Ins/Components/`. In Finder, press Cmd + Shift + G to open a folder by its path.
-2. Put `Cyberpsychosis.app`, the standalone version, in Applications if you want it.
-3. macOS blocks the files after a download, because they are not signed with a paid Apple certificate. Open Terminal and run the line for each file you copied:
-
-```bash
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Cyberpsychosis.vst3
-```
-
-```bash
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Cyberpsychosis.component
-```
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Cyberpsychosis.app
-```
+1. Download `Cyberpsychosis-<version>-macOS-installer.pkg` and double-click it. macOS says that it was not opened. Click **Done**.
+2. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to the name of the file. Enter your Mac password.
+3. In the installer, click **Continue** and **Install**.
 
 **Windows**
 
-1. Copy the `Cyberpsychosis.vst3` folder to `C:\Program Files\Common Files\VST3\`.
-2. `Cyberpsychosis.exe` is the standalone version and runs from any folder. It is not signed with a paid Microsoft certificate, so Windows may show a SmartScreen warning.
+1. Download `Cyberpsychosis-<version>-Windows-installer.exe` and double-click it.
+2. If you see "Windows protected your PC", click **More info** and **Run anyway**. Then allow the installer to make changes.
+3. Click **Install**, then **Finish**.
 
 **Linux**
 
-1. Copy the `Cyberpsychosis.vst3` folder to `~/.vst3/`.
-2. The `Cyberpsychosis` file is the standalone version and runs from any folder.
+1. Unpack `Cyberpsychosis-<version>-Linux-x64.tar.gz` and copy the whole `Cyberpsychosis.vst3` folder to `~/.vst3/`.
+2. The `Cyberpsychosis` file is the standalone app and runs from any folder.
 
-Then rescan plugins in your DAW and load Cyberpsychosis on an instrument track. The same steps are in the `INSTALL.txt` inside each download. If you want to check a file before you install it, see the next section.
+Then open your music program and look for **Cyberpsychosis** by **Asynced Labs**. If it is not in the list yet, rescan plugins in the settings of your music program.
+
+> **Why does my system warn me?** The files are not signed with a paid Apple or Microsoft certificate. The warning appears once, when you open the installer. Nothing has to be typed into Terminal.
+
+<details>
+<summary><b>Install by hand, without the installer</b></summary>
+
+**macOS:** unpack `Cyberpsychosis-<version>-macOS-universal.zip`. In Finder, **Go > Go to Folder** opens a folder by its path.
+
+1. Copy `Cyberpsychosis.vst3` to `~/Library/Audio/Plug-Ins/VST3/`. For Logic Pro and GarageBand, copy `Cyberpsychosis.component` to `~/Library/Audio/Plug-Ins/Components/`. `Cyberpsychosis.app` is the standalone app and goes into Applications.
+2. macOS blocks files that were downloaded and copied by hand. Run the line for each file you copied in Terminal:
+
+   ```bash
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Cyberpsychosis.vst3
+   ```
+
+   ```bash
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Cyberpsychosis.component
+   ```
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Cyberpsychosis.app
+   ```
+
+**Windows:** unpack `Cyberpsychosis-<version>-Windows-x64.zip` and copy the whole `Cyberpsychosis.vst3` folder to `C:\Program Files\Common Files\VST3\`. `Cyberpsychosis.exe` is the standalone app and runs from any folder.
+
+</details>
 
 ## Where the downloads come from
 

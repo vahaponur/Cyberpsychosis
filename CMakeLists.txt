@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.22)
 # Builds are native by default. Release builds pass -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64".
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Oldest macOS version the plugin runs on")
 
-project(Cyberpsychosis VERSION 1.3.1 LANGUAGES C CXX)
+project(Cyberpsychosis VERSION 1.3.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

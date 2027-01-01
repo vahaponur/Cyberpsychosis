@@ -1,16 +1,18 @@
 A loud synthesizer for industrial metal, cyberpunk and horror sounds. Free and open source.
 
-**New in 1.3.1:** the maker name is now Asynced Labs, so your DAW may list the plugin under a new maker. The sound has not changed and the plugin IDs are the same, so your DAW treats it as the same plugin as 1.3.0.
+**New in 1.3.2:** installers for macOS and Windows. Double-click, install, done. The plugin sounds and works the same as 1.3.1.
 
 | System | File | Contains |
 | --- | --- | --- |
-| macOS 11 or newer, Apple Silicon and Intel | `Cyberpsychosis-{{VERSION}}-macOS-universal.zip` | VST3, Audio Unit, standalone app |
-| Windows, 64-bit | `Cyberpsychosis-{{VERSION}}-Windows-x64.zip` | VST3, standalone app |
+| macOS 11 or newer, Apple Silicon and Intel | `Cyberpsychosis-{{VERSION}}-macOS-installer.pkg` | VST3, Audio Unit, standalone app |
+| Windows, 64-bit | `Cyberpsychosis-{{VERSION}}-Windows-installer.exe` | VST3, standalone app |
 | Linux, 64-bit | `Cyberpsychosis-{{VERSION}}-Linux-x64.tar.gz` | VST3, standalone app |
 
-**Install.** Unpack the file, follow the `INSTALL.txt` inside, then rescan plugins in your DAW. If you are updating, replace the old files. The [README](https://github.com/vahaponur/Cyberpsychosis#install) has the same steps.
+**Install.** On macOS and Windows, double-click the installer. It puts everything in the right place and replaces an older version. [The steps with every click](https://github.com/vahaponur/Cyberpsychosis#install).
 
-**Not signed.** The files are not signed with a paid Apple or Microsoft certificate. macOS blocks them until you run the commands in `INSTALL.txt`, and Windows may show a SmartScreen warning.
+**Not signed.** The first time, your system warns you, because the files have no paid Apple or Microsoft certificate. On macOS, click **Done**, then **Open Anyway** in **System Settings > Privacy & Security**. On Windows, click **More info**, then **Run anyway**.
+
+The `.zip` files are for installing by hand.
 
 **Tested.** Every download passed the automatic test on its own system: all 20 presets, their clips, the sequencer and MIDI export. The macOS version also passed Apple's Audio Unit validation. The Windows and Linux versions have not been tried by hand in a DAW, and the macOS version has not been tried on an Intel Mac.
 
