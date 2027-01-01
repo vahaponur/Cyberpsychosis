@@ -10,7 +10,7 @@ A loud synthesizer for industrial metal, cyberpunk and horror sounds. Free and o
 
 **Install.** On macOS and Windows, double-click the installer. It puts everything in the right place and replaces an older version. [The steps with every click](https://github.com/vahaponur/Cyberpsychosis#install).
 
-**Not signed.** The first time, your system warns you, because the files have no paid Apple or Microsoft certificate. On macOS, click **Done**, then **Open Anyway** in **System Settings > Privacy & Security**. On Windows, click **More info**, then **Run anyway**.
+**Not signed.** The first time, your system warns you, because the files have no paid Apple or Microsoft certificate. On macOS, click **Done** (not **Move to Trash**), then **Open Anyway** in **System Settings > Privacy & Security**. On Windows, click **More info**, then **Run anyway**.
 
 The `.zip` files are for installing by hand.
 
